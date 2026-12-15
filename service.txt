@@ -1,0 +1,29 @@
+sudo vi /etc/systemd/system/realestate.service
+
+
+[Unit]
+Description=Real Estate AI Agent FastAPI Service
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/real-estate-agent/api
+ExecStart=/home/ubuntu/real-estate-agent/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+
+======================
+CMD to execute 
+
+sudo systemctl daemon-reload
+sudo systemctl enable realestate.service
+sudo systemctl start realestate.service
+sudo systemctl status realestate.service
+
+http://<EC2-PUBLIC-IP>:8000/docs
+
