@@ -1,20 +1,78 @@
-from fastapi import FastAPI
 
+from fastapi import FastAPI, HTTPException, Query
 from predict import predict_price
+import logging
 
-app = FastAPI()
+logging.basicConfig(level=logging.INFO)
 
-@app.get("/predict")
+logger = logging.getLogger(__name__)
 
-def predict(city:str, year:int):
+app = FastAPI(
+    title="Real Estate Price Forecasting API",
+    description="AI-powered property price forecasting",
+    version="1.0"
+)
 
-    price = predict_price(
-        city,
-        year
-    )
+
+@app.get("/")
+def home():
 
     return {
-        "city": city,
-        "year": year,
-        "estimated_price": price
+        "status": "success",
+        "message": "Real Estate Agent API is running"
     }
+
+
+@app.get("/health")
+def health():
+
+    return {
+        "status": "healthy"
+    }
+
+
+@app.get("/predict")
+def predict(
+    city: str = Query(...),
+    year: int = Query(...),
+    flat_size: int = Query(1200, gt=0)
+):
+
+    try:
+
+        result = predict_price(
+            city,
+            year,
+            flat_size
+        )
+
+        return {
+            "status": "success",
+            "city": city,
+            "year": year,
+            "currency": "INR",
+            **result
+        }
+
+    except FileNotFoundError as e:
+
+        raise HTTPException(
+            status_code=404,
+            detail=str(e)
+        )
+
+    except ValueError as e:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(e)
+        )
+
+    except Exception:
+
+        logger.exception("Prediction failed")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Internal prediction error. Check backend logs."
+        )

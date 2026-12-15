@@ -1,7 +1,8 @@
-pip install streamlit
-pip install fastapi
-pip install uvicorn
-pip install pandas
-pip install prophet
-pip install joblib
-pip install scikit-learn
+streamlit
+requests
+fastapi
+uvicorn[standard]
+pandas
+prophet
+joblib
+scikit-learn
