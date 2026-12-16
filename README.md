@@ -4,14 +4,14 @@ Pre-Requisite:
 	1. AWS Account 
 	2. Git-hub Account
 	
-*STEP 1:- CLOUD SETUP*
+<h1>STEP 1:- CLOUD SETUP<h1>
 ---------------------
-Instance - EC2 
-Type - t2.medium, t3,micro
-AMI- Ubuntu LTS
-Storage - 25GB
-Security Group Port - SSH - 22, Custom TCP port - 8000,8051 & HTTP - 80 
-Key Pair - Create New 
+Instance - EC2 \
+Type - t2.medium, t3,micro \
+AMI- Ubuntu LTS \
+Storage - 25GB \
+Security Group Port - SSH - 22, Custom TCP port - 8000,8051 & HTTP - 80 \
+Key Pair - Create New \
 
 *STEP 2:- SOFTWARE INSTALLATION & SERVER CONFIGURATION*
 ------------------------------------------------------
@@ -51,7 +51,7 @@ python model/train.py
 cd api
 uvicorn app:app --host 0.0.0.0 --port 8000 
 
-Navigate in Browser: http://<public ip>:8000/docs
+Navigate in Browser: http://<--public ip-->:8000/docs
 
 CREATE API REALESTATE SERVICE 
 
