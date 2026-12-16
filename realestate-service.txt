@@ -1,5 +1,7 @@
-sudo vi /etc/systemd/system/realestate.service
+sudo nano /etc/systemd/system/realestate.service
 
+Copy
+-------------------------------------------------
 
 [Unit]
 Description=Real Estate AI Agent FastAPI Service
@@ -16,8 +18,7 @@ RestartSec=5
 [Install]
 WantedBy=multi-user.target
 
-
-======================
+-----------------------------------------
 CMD to execute 
 
 sudo systemctl daemon-reload
@@ -25,5 +26,7 @@ sudo systemctl enable realestate.service
 sudo systemctl start realestate.service
 sudo systemctl status realestate.service
 
+-----------------------------------------
+Navigate to the below URL. 
 http://<EC2-PUBLIC-IP>:8000/docs
 
