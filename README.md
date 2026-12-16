@@ -4,14 +4,14 @@ Pre-Requisite:
 	1. AWS Account 
 	2. Git-hub Account
 	
-<h1>STEP 1:- CLOUD SETUP<h1>
+*STEP 1:- CLOUD SETUP*
 ---------------------
-Instance - EC2 \
-Type - t2.medium, t3,micro \
-AMI- Ubuntu LTS \
-Storage - 25GB \
-Security Group Port - SSH - 22, Custom TCP port - 8000,8051 & HTTP - 80 \
-Key Pair - Create New \
+Instance - EC2 
+Type - t2.medium, t3,micro 
+AMI- Ubuntu LTS 
+Storage - 25GB 
+Security Group Port - SSH - 22, Custom TCP port - 8000,8051 & HTTP - 80 
+Key Pair - Create New 
 
 *STEP 2:- SOFTWARE INSTALLATION & SERVER CONFIGURATION*
 ------------------------------------------------------
@@ -66,7 +66,7 @@ output :- /home/ubuntu/real-estate-agent
 
 streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0
 
-Navigate in Browser: http://<public ip>:8501
+Navigate in Browser: http://<--public ip-->:8501
 
 CREATE APP REALESTATE-FRONTEND SERVICE
 
