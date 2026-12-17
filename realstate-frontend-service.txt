@@ -28,7 +28,7 @@ CMD to execute :-
 sudo systemctl daemon-reload
 sudo systemctl enable realestate-frontend.service
 sudo systemctl start realestate-frontend.service
-sudo systemctl status realestate-frontend.servic
+sudo systemctl status realestate-frontend.service
 
 -----------------------------------------------
 Status check :-

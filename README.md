@@ -28,10 +28,16 @@ python3 --version
 *STEP 3:- CLONE THE CODE BASE FROM GIT HUB*
 ------------------------------------------- 
 
-Git Clone https://github.com/sahilnewman/real-estate-agent.git
+git clone https://github.com/sahilnewman/real-estate-agent.git
 
 *STEP 4:- CREATE VIRTUAL ENVIRONMENT*
 -------------------------------------
+#change the directory to real-estate-agent. 
+
+ cd real-estate-agent/
+pwd
+Output: /home/ubuntu/real-estate-agent
+
 
 python3 -m venv venv
 source venv/bin/activate
@@ -39,7 +45,7 @@ source venv/bin/activate
 *STEP 5:- INSTALL DEPENDECY AND CODE CONFIGURATION*
 -------------------------------------------------- 
 
-pip install -r requirement.txt
+pip install -r requirements.txt
 
 *STEP 6:- TRAIN THE MODEL*
 --------------------------
